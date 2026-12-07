@@ -3,10 +3,109 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
+        <title>Watchlist</title>
     </head>
     <body>
-        <div id="app"></div>
+        <div id="widget">
+            <header class="bar">
+                <div class="title-block">
+                    <h1>Watchlist</h1>
+                    <p class="meta">
+                        <span id="metaCount"></span>
+                        <span id="metaBreadth" class="meta-breadth"></span>
+                        <span id="metaUpdated" class="meta-updated"></span>
+                    </p>
+                </div>
+                <div class="tools">
+                    <label class="filter">
+                        <span class="sr-only">Filter watchlist</span>
+                        <input id="filter" type="search" placeholder="Filter" autocomplete="off" maxlength="24" />
+                    </label>
+                    <button id="btnAdd" class="icon-btn" type="button" aria-label="Add symbol" aria-haspopup="true" aria-expanded="false" aria-controls="menuAdd">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>
+                    </button>
+                    <button id="btnCols" class="icon-btn" type="button" aria-label="Choose columns" aria-haspopup="true" aria-expanded="false" aria-controls="menuCols">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h8M13 4h1M2 8h2M7 8h7M2 12h9M14 12h0" /><circle cx="11.5" cy="4" r="1.5" /><circle cx="5.5" cy="8" r="1.5" /><circle cx="12.5" cy="12" r="1.5" /></svg>
+                    </button>
+                    <button id="btnShare" class="icon-btn" type="button" aria-label="Broadcast watchlist to linked views">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="1.8" /><circle cx="12" cy="3.5" r="1.8" /><circle cx="12" cy="12.5" r="1.8" /><path d="M5.7 7.2l4.6-2.8M5.7 8.8l4.6 2.8" /></svg>
+                    </button>
+                    <button id="btnRefresh" class="icon-btn" type="button" aria-label="Refresh quotes">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" /></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div id="menuAdd" class="menu" role="group" aria-label="Add symbol">
+                <form id="addForm" novalidate>
+                    <label class="menu-label" for="addInput">Add a ticker</label>
+                    <div class="add-row">
+                        <input id="addInput" type="text" placeholder="e.g. AAPL" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" />
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                    <p id="addError" class="menu-error" role="alert"></p>
+                </form>
+            </div>
+
+            <div id="menuCols" class="menu" role="group" aria-label="Columns">
+                <p class="menu-label">Columns</p>
+                <div id="colList" class="col-list"></div>
+                <p class="menu-hint">Wider tiles show more columns.</p>
+                <button id="btnColsReset" type="button" class="btn">Reset columns</button>
+            </div>
+
+            <div id="suggest" class="suggest" role="status">
+                <span id="suggestText"></span>
+                <button id="suggestAdd" type="button" class="btn btn-primary">Add</button>
+                <button id="suggestDismiss" type="button" class="btn" aria-label="Dismiss suggestion">Dismiss</button>
+            </div>
+
+            <main class="body">
+                <section id="stLoading" class="state-panel" aria-label="Loading" aria-busy="true">
+                    <div class="skeleton">
+                        <div class="sk-row"></div>
+                        <div class="sk-row"></div>
+                        <div class="sk-row"></div>
+                        <div class="sk-row"></div>
+                        <div class="sk-row"></div>
+                    </div>
+                </section>
+
+                <section id="stEmpty" class="state-panel centered">
+                    <h2 id="emptyTitle"></h2>
+                    <p id="emptyText"></p>
+                    <div class="actions">
+                        <button id="emptyAdd" type="button" class="btn btn-primary">Add symbol</button>
+                        <button id="emptyStarter" type="button" class="btn">Use starter list</button>
+                        <button id="emptyRefresh" type="button" class="btn">Refresh</button>
+                    </div>
+                </section>
+
+                <section id="stError" class="state-panel centered" role="alert">
+                    <h2>Couldn't load quotes</h2>
+                    <p id="errorText"></p>
+                    <div class="actions"><button id="btnRetry" type="button" class="btn btn-primary">Try again</button></div>
+                </section>
+
+                <section id="stConnect" class="state-panel centered">
+                    <h2>Connect your data source</h2>
+                    <p id="connectText"></p>
+                    <div class="actions"><button id="btnConnectRetry" type="button" class="btn btn-primary">Check again</button></div>
+                </section>
+
+                <section id="stData" class="state-panel">
+                    <p id="notice" class="notice" role="status"></p>
+                    <div id="scroll" class="scroll">
+                        <table id="table">
+                            <thead id="thead"></thead>
+                            <tbody id="tbody"></tbody>
+                        </table>
+                        <p id="noMatch" class="no-match">No symbols match your filter.</p>
+                    </div>
+                </section>
+            </main>
+            <div id="live" class="sr-only" aria-live="polite"></div>
+        </div>
         <script type="module" src="/src/main.js"></script>
     </body>
 </html>
